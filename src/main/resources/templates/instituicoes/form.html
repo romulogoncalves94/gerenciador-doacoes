@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/base :: head(${paginaTitulo})}"></head>
+<body>
+<nav th:replace="~{layout/base :: navbar('instituicoes')}"></nav>
+<main class="container pb-4">
+    <div class="app-shell p-4 p-lg-5">
+        <div th:replace="~{layout/base :: flashMessages}"></div>
+        <div class="mb-4">
+            <h1 class="h3 fw-bold mb-1" th:text="${paginaTitulo}">Nova Instituição</h1>
+            <p class="text-secondary mb-0">Preencha os dados abaixo para cadastrar ou editar a instituição.</p>
+        </div>
+        <form th:action="${form.id == null} ? @{/instituicoes} : @{/instituicoes/{id}(id=${form.id})}" th:object="${form}" method="post" class="row g-3">
+            <input type="hidden" th:field="*{id}">
+            <div class="col-md-6">
+                <label class="form-label fw-semibold" for="nome">Nome</label>
+                <input class="form-control" th:field="*{nome}" id="nome" type="text" placeholder="Nome da instituição">
+                <div class="text-danger small mt-1" th:if="${#fields.hasErrors('nome')}" th:errors="*{nome}"></div>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label fw-semibold" for="cnpj">CNPJ</label>
+                <input class="form-control" th:field="*{cnpj}" id="cnpj" type="text" placeholder="00.000.000/0000-00">
+                <div class="text-danger small mt-1" th:if="${#fields.hasErrors('cnpj')}" th:errors="*{cnpj}"></div>
+            </div>
+            <div class="col-12">
+                <label class="form-label fw-semibold" for="endereco">Endereço</label>
+                <input class="form-control" th:field="*{endereco}" id="endereco" type="text" placeholder="Rua, número e bairro">
+                <div class="text-danger small mt-1" th:if="${#fields.hasErrors('endereco')}" th:errors="*{endereco}"></div>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label fw-semibold" for="telefone">Telefone</label>
+                <input class="form-control" th:field="*{telefone}" id="telefone" type="text" placeholder="(00) 00000-0000">
+                <div class="text-danger small mt-1" th:if="${#fields.hasErrors('telefone')}" th:errors="*{telefone}"></div>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label fw-semibold" for="email">E-mail</label>
+                <input class="form-control" th:field="*{email}" id="email" type="email" placeholder="contato@instituicao.org">
+                <div class="text-danger small mt-1" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+            </div>
+            <div class="col-12 d-flex flex-wrap gap-2 pt-2">
+                <button class="btn btn-primary px-4" type="submit">Salvar</button>
+                <a class="btn btn-outline-secondary px-4" th:href="@{/instituicoes}">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</main>
+<footer th:replace="~{layout/base :: footer}"></footer>
+<div th:replace="~{layout/base :: scripts}"></div>
+</body>
+</html>
