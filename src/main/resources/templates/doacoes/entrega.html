@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/base :: head('Confirmar Entrega')}"></head>
+<body>
+<nav th:replace="~{layout/base :: navbar('doacoes')}"></nav>
+<main class="container pb-4">
+    <div class="app-shell p-4 p-lg-5">
+        <div th:replace="~{layout/base :: flashMessages}"></div>
+        <div class="mb-4">
+            <h1 class="h3 fw-bold mb-1">Confirmar Entrega</h1>
+            <p class="text-secondary mb-0">Selecione o beneficiário e confirme a data em que a doação foi entregue.</p>
+        </div>
+        <div class="card-soft p-4 mb-4">
+            <h2 class="h5 fw-bold mb-3">Resumo da doação</h2>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <span class="text-secondary d-block">Descrição</span>
+                    <strong th:text="${doacao.descricao}">Descrição</strong>
+                </div>
+                <div class="col-md-6">
+                    <span class="text-secondary d-block">Quantidade</span>
+                    <strong th:text="${doacao.quantidade}">1</strong>
+                </div>
+                <div class="col-md-6">
+                    <span class="text-secondary d-block">Doador</span>
+                    <strong th:text="${doacao.doador.nome}">Doador</strong>
+                </div>
+                <div class="col-md-6">
+                    <span class="text-secondary d-block">Instituição</span>
+                    <strong th:text="${doacao.instituicao.nome}">Instituição</strong>
+                </div>
+            </div>
+        </div>
+        <form th:action="@{/doacoes/{id}/confirmar-entrega(id=${doacao.id})}" th:object="${form}" method="post" class="row g-3" onsubmit="return confirm('Confirmar a entrega desta doação?');">
+            <div class="col-md-6">
+                <label class="form-label fw-semibold" for="beneficiarioId">Beneficiário</label>
+                <select class="form-select" th:field="*{beneficiarioId}" id="beneficiarioId">
+                    <option value="">Selecione</option>
+                    <option th:each="beneficiario : ${beneficiarios}" th:value="${beneficiario.id}" th:text="${beneficiario.nome}"></option>
+                </select>
+                <div class="text-danger small mt-1" th:if="${#fields.hasErrors('beneficiarioId')}" th:errors="*{beneficiarioId}"></div>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label fw-semibold" for="dataEntrega">Data de entrega</label>
+                <input class="form-control" th:field="*{dataEntrega}" id="dataEntrega" type="date">
+                <div class="text-danger small mt-1" th:if="${#fields.hasErrors('dataEntrega')}" th:errors="*{dataEntrega}"></div>
+            </div>
+            <div class="col-12 d-flex flex-wrap gap-2 pt-2">
+                <button class="btn btn-success px-4" type="submit">Confirmar Entrega</button>
+                <a class="btn btn-outline-secondary px-4" th:href="@{/doacoes}">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</main>
+<footer th:replace="~{layout/base :: footer}"></footer>
+<div th:replace="~{layout/base :: scripts}"></div>
+</body>
+</html>
