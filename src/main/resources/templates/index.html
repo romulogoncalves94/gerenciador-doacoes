@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/base :: head('Dashboard')}"></head>
+<body>
+<nav th:replace="~{layout/base :: navbar('home')}"></nav>
+<main class="container pb-4">
+    <section class="hero-panel p-4 p-lg-5 mb-4">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+                <span class="badge text-bg-light border mb-3">Painel principal</span>
+                <h1 class="display-6 fw-bold mb-3">Controle as doações, os cadastros e as entregas em um único fluxo.</h1>
+                <p class="text-secondary mb-4">O sistema substitui planilhas soltas por um painel simples, com visão rápida do estoque social, pessoas atendidas e movimentações recentes.</p>
+                <div class="d-flex flex-wrap gap-2">
+                    <a class="btn btn-primary px-4" th:href="@{/doacoes/nova}"><i class="bi bi-plus-circle me-2"></i>Registrar Nova Doação</a>
+                    <a class="btn btn-outline-primary px-4" th:href="@{/doacoes}"><i class="bi bi-list-ul me-2"></i>Ver Lista Completa</a>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="card-soft p-4">
+                    <p class="text-uppercase text-secondary small fw-semibold mb-2">Resumo operacional</p>
+                    <div class="d-flex justify-content-between py-2 border-bottom">
+                        <span>Total de doações</span>
+                        <strong th:text="${totalDoacoes}">0</strong>
+                    </div>
+                    <div class="d-flex justify-content-between py-2 border-bottom">
+                        <span>Entregas pendentes</span>
+                        <strong th:text="${doacoesPendentes}">0</strong>
+                    </div>
+                    <div class="d-flex justify-content-between py-2">
+                        <span>Instituições cadastradas</span>
+                        <strong th:text="${totalInstituicoes}">0</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div th:replace="~{layout/base :: flashMessages}"></div>
+
+    <section class="row g-3 mb-4">
+        <div class="col-md-6 col-xl-4">
+            <div class="metric-card card-soft p-4 h-100">
+                <div class="metric-icon mb-3"><i class="bi bi-box-seam"></i></div>
+                <p class="text-secondary mb-1">Total de doações</p>
+                <h2 class="fw-bold mb-0" th:text="${totalDoacoes}">0</h2>
+            </div>
+        </div>
+        <div class="col-md-6 col-xl-4">
+            <div class="metric-card card-soft p-4 h-100">
+                <div class="metric-icon mb-3"><i class="bi bi-hourglass-split"></i></div>
+                <p class="text-secondary mb-1">Doações pendentes</p>
+                <h2 class="fw-bold mb-0" th:text="${doacoesPendentes}">0</h2>
+            </div>
+        </div>
+        <div class="col-md-6 col-xl-4">
+            <div class="metric-card card-soft p-4 h-100">
+                <div class="metric-icon mb-3"><i class="bi bi-check2-circle"></i></div>
+                <p class="text-secondary mb-1">Doações entregues</p>
+                <h2 class="fw-bold mb-0" th:text="${doacoesEntregues}">0</h2>
+            </div>
+        </div>
+        <div class="col-md-6 col-xl-4">
+            <div class="metric-card card-soft p-4 h-100">
+                <div class="metric-icon mb-3"><i class="bi bi-people"></i></div>
+                <p class="text-secondary mb-1">Doadores cadastrados</p>
+                <h2 class="fw-bold mb-0" th:text="${totalDoadores}">0</h2>
+            </div>
+        </div>
+        <div class="col-md-6 col-xl-4">
+            <div class="metric-card card-soft p-4 h-100">
+                <div class="metric-icon mb-3"><i class="bi bi-heart"></i></div>
+                <p class="text-secondary mb-1">Beneficiários atendidos</p>
+                <h2 class="fw-bold mb-0" th:text="${beneficiariosAtendidos}">0</h2>
+            </div>
+        </div>
+        <div class="col-md-6 col-xl-4">
+            <div class="metric-card card-soft p-4 h-100">
+                <div class="metric-icon mb-3"><i class="bi bi-building"></i></div>
+                <p class="text-secondary mb-1">Instituições cadastradas</p>
+                <h2 class="fw-bold mb-0" th:text="${totalInstituicoes}">0</h2>
+            </div>
+        </div>
+    </section>
+
+    <section class="table-wrap p-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+            <div>
+                <h2 class="h4 fw-bold mb-1">Últimas doações cadastradas</h2>
+                <p class="text-secondary mb-0">As cinco movimentações mais recentes ficam visíveis aqui.</p>
+            </div>
+            <a class="btn btn-outline-primary" th:href="@{/doacoes}">Abrir lista completa</a>
+        </div>
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead>
+                <tr>
+                    <th>Descrição</th>
+                    <th>Doador</th>
+                    <th>Instituição</th>
+                    <th>Data</th>
+                    <th>Status</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:if="${#lists.isEmpty(ultimasDoacoes)}">
+                    <td colspan="5" class="text-center py-4 text-secondary">Nenhuma doação cadastrada até o momento.</td>
+                </tr>
+                <tr th:each="doacao : ${ultimasDoacoes}">
+                    <td th:text="${doacao.descricao}">Descrição</td>
+                    <td th:text="${doacao.doador.nome}">Doador</td>
+                    <td th:text="${doacao.instituicao.nome}">Instituição</td>
+                    <td th:text="${#temporals.format(doacao.dataRecebimento, 'dd/MM/yyyy')}">01/01/2026</td>
+                    <td>
+                        <span class="status-badge" th:classappend="${doacao.status.name() == 'PENDENTE'} ? ' status-pendente' : ' status-entregue'" th:text="${doacao.status.label}">Pendente</span>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+<footer th:replace="~{layout/base :: footer}"></footer>
+<div th:replace="~{layout/base :: scripts}"></div>
+</body>
+</html>
