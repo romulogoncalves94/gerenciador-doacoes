@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/base :: head(${paginaTitulo})}"></head>
+<body>
+<nav th:replace="~{layout/base :: navbar('doacoes')}"></nav>
+<main class="container pb-4">
+    <div class="app-shell p-4 p-lg-5">
+        <div th:replace="~{layout/base :: flashMessages}"></div>
+        <div class="mb-4">
+            <h1 class="h3 fw-bold mb-1" th:text="${paginaTitulo}">Nova Doação</h1>
+            <p class="text-secondary mb-0">Associe a doação a uma instituição e a um doador antes de registrar a entrada.</p>
+        </div>
+        <form th:action="${form.id == null} ? @{/doacoes} : @{/doacoes/{id}(id=${form.id})}" th:object="${form}" method="post" class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label fw-semibold" for="instituicaoId">Instituição</label>
+                <select class="form-select" th:field="*{instituicaoId}" id="instituicaoId">
+                    <option value="">Selecione</option>
+                    <option th:each="instituicao : ${instituicoes}" th:value="${instituicao.id}" th:text="${instituicao.nome}"></option>
+                </select>
+                <div class="text-danger small mt-1" th:if="${#fields.hasErrors('instituicaoId')}" th:errors="*{instituicaoId}"></div>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label fw-semibold" for="doadorId">Doador</label>
+                <select class="form-select" th:field="*{doadorId}" id="doadorId">
+                    <option value="">Selecione</option>
+                    <option th:each="doador : ${doadores}" th:value="${doador.id}" th:text="${doador.nome}"></option>
+                </select>
+                <div class="text-danger small mt-1" th:if="${#fields.hasErrors('doadorId')}" th:errors="*{doadorId}"></div>
+            </div>
+            <div class="col-12">
+                <label class="form-label fw-semibold" for="descricao">Descrição</label>
+                <input class="form-control" th:field="*{descricao}" id="descricao" type="text" placeholder="Ex.: Cesta básica, casacos, mesa de escritório">
+                <div class="text-danger small mt-1" th:if="${#fields.hasErrors('descricao')}" th:errors="*{descricao}"></div>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label fw-semibold" for="categoria">Categoria</label>
+                <select class="form-select" th:field="*{categoria}" id="categoria">
+                    <option value="">Selecione</option>
+                    <option th:each="categoria : ${categorias}" th:value="${categoria}" th:text="${categoria.label}"></option>
+                </select>
+                <div class="text-danger small mt-1" th:if="${#fields.hasErrors('categoria')}" th:errors="*{categoria}"></div>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label fw-semibold" for="quantidade">Quantidade</label>
+                <input class="form-control" th:field="*{quantidade}" id="quantidade" type="number" min="1">
+                <div class="text-danger small mt-1" th:if="${#fields.hasErrors('quantidade')}" th:errors="*{quantidade}"></div>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label fw-semibold" for="dataRecebimento">Data de recebimento</label>
+                <input class="form-control" th:field="*{dataRecebimento}" id="dataRecebimento" type="date">
+                <div class="text-danger small mt-1" th:if="${#fields.hasErrors('dataRecebimento')}" th:errors="*{dataRecebimento}"></div>
+            </div>
+            <div class="col-12 d-flex flex-wrap gap-2 pt-2">
+                <button class="btn btn-primary px-4" type="submit">Salvar</button>
+                <a class="btn btn-outline-secondary px-4" th:href="@{/doacoes}">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</main>
+<footer th:replace="~{layout/base :: footer}"></footer>
+<div th:replace="~{layout/base :: scripts}"></div>
+</body>
+</html>
